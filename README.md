@@ -8,6 +8,8 @@ Modern, minimalist ve göz yormayan bir Pomodoro zamanlayıcısı uygulaması. A
 - ⏯️ **Başlat, Durdur, Sıfırla** - Tam zamanlayıcı kontrolü
 - ✅ **Yapılacaklar Listesi** - Görevlerinizi ekleyin ve yönetin
 - 💾 **Local Storage Desteği** - Görevleriniz sayfa yenilense bile kaybolmaz
+- 📱 **PWA (Progressive Web App)** - Telefonunuza uygulama gibi yükleyebilirsiniz
+- 🔌 **Offline Çalışma** - İnternetsiz de kullanabilirsiniz
 - 🌙 **Koyu Tema** - Göz yormayan modern tasarım
 - 🎨 **Apple Tarzı Minimalist UI** - Şık ve temiz arayüz
 - 📱 **Responsive Tasarım** - Mobil ve masaüstü uyumlu
@@ -20,6 +22,24 @@ Modern, minimalist ve göz yormayan bir Pomodoro zamanlayıcısı uygulaması. A
 2. **Görev ekleyin** - Görev kutusuna yazıp Enter'a basın
 3. **Görevleri tamamlayın** - Checkbox ile işaretleyin
 4. **Görevleri silin** - "Sil" butonuna tıklayın
+
+## 📲 Telefonunuza Uygulama Olarak Yükleme (PWA)
+
+### Android (Chrome):
+1. Tarayıcıda siteyi açın
+2. Menüden "Ana ekrana ekle" seçin
+3. Uygulama gibi çalışır! 🎉
+
+### iOS (Safari):
+1. Safari'de siteyi açın
+2. Paylaş butonuna tıklayın (⬆️)
+3. "Ana Ekrana Ekle" seçin
+4. Tamamlandı! 🍎
+
+### Masaüstü (Chrome/Edge):
+1. Adres çubuğunun sağında "Yükle" butonuna tıklayın
+2. Uygulamayı yükleyin
+3. Başlat menüsünden açabilirsiniz! 💻
 
 ## 💻 Teknolojiler
 

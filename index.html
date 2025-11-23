@@ -2,8 +2,24 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Pomodoro Zamanlayıcısı</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Pomodoro tekniği ile odaklanmanızı sağlayan zamanlayıcı ve yapılacaklar listesi">
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Odak">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512x512.png">
     <style>
         /* Temel sayfa düzeni ve koyu tema ayarları */
         * {
@@ -513,6 +529,20 @@
         // ===== SAYFA YÜKLENDİĞİNDE =====
         updateDisplay(); // İlk göstergeyi ayarla
         loadTasks();     // Kayıtlı görevleri çantadan yükle 📖💾
+
+        // ===== PWA SERVICE WORKER KAYDI =====
+        // Service Worker'ı kaydet (offline çalışma için)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(registration => {
+                        console.log('✅ Service Worker kayıt başarılı:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('❌ Service Worker kayıt hatası:', error);
+                    });
+            });
+        }
     </script>
 </body>
 </html>
