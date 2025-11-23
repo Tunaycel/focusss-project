@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Zamanlayıcısı</title>
+    <style>
+        /* Temel sayfa düzeni ve koyu tema ayarları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e4e4e4;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Ana konteyner */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(30, 30, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Başlık */
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        /* Zamanlayıcı bölümü */
+        .timer-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* Büyük geri sayım sayacı */
+        .timer-display {
+            font-size: 96px;
+            font-weight: 300;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -2px;
+        }
+
+        /* Buton grubu konteyner */
+        .timer-controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Genel buton stili */
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        /* Başlat butonu */
+        .btn-start {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Durdur butonu */
+        .btn-pause {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-pause:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        /* Sıfırla butonu */
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e4e4e4;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-reset:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Görevler bölümü */
+        .tasks-section {
+            margin-top: 40px;
+        }
+
+        .tasks-section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        /* Görev ekleme formu */
+        .task-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Görev input alanı */
+        .task-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .task-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .task-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Görev ekleme butonu */
+        .btn-add-task {
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .btn-add-task:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Görev listesi */
+        .tasks-list {
+            list-style: none;
+        }
+
+        /* Tek bir görev öğesi */
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        /* Tamamlanmış görev stili */
+        .task-item.completed {
+            opacity: 0.6;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Checkbox stili */
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        /* Görev metni */
+        .task-text {
+            flex: 1;
+            font-size: 15px;
+            color: #e4e4e4;
+        }
+
+        /* Silme butonu */
+        .btn-delete {
+            padding: 8px 16px;
+            background: rgba(245, 87, 108, 0.2);
+            color: #f5576c;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .btn-delete:hover {
+            background: rgba(245, 87, 108, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Boş liste mesajı */
+        .empty-message {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            padding: 30px;
+            font-size: 14px;
+        }
+
+        /* Responsive tasarım - küçük ekranlar için */
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .timer-display {
+                font-size: 72px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Başlık -->
+        <h1>🍅 Pomodoro Zamanlayıcısı</h1>
+
+        <!-- Zamanlayıcı Bölümü -->
+        <div class="timer-section">
+            <!-- Geri sayım göstergesi -->
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            
+            <!-- Kontrol butonları -->
+            <div class="timer-controls">
+                <button class="btn-start" id="startBtn">Başlat</button>
+                <button class="btn-pause" id="pauseBtn">Durdur</button>
+                <button class="btn-reset" id="resetBtn">Sıfırla</button>
+            </div>
+        </div>
+
+        <!-- Görevler Bölümü -->
+        <div class="tasks-section">
+            <h2>Yapılacaklar</h2>
+            
+            <!-- Görev ekleme formu -->
+            <div class="task-input-container">
+                <input 
+                    type="text" 
+                    class="task-input" 
+                    id="taskInput" 
+                    placeholder="Görev ekle..."
+                >
+                <button class="btn-add-task" id="addTaskBtn">Ekle</button>
+            </div>
+
+            <!-- Görev listesi -->
+            <ul class="tasks-list" id="tasksList">
+                <li class="empty-message">Henüz görev eklenmedi</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // ===== ZAMANLAYICI DEĞİŞKENLERİ =====
+        let timeLeft = 25 * 60; // Başlangıç süresi (25 dakika = 1500 saniye)
+        let timerInterval = null; // Zamanlayıcı interval referansı
+        let isRunning = false; // Zamanlayıcının çalışıp çalışmadığını kontrol eder
+
+        // ===== DOM ELEMANLARI =====
+        const timerDisplay = document.getElementById('timerDisplay');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const taskInput = document.getElementById('taskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const tasksList = document.getElementById('tasksList');
+
+        // ===== ZAMANLAYICI FONKSİYONLARI =====
+
+        // Zamanı ekranda gösterilecek formata çevirir (MM:SS)
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Zamanlayıcı göstergesini günceller
+        function updateDisplay() {
+            timerDisplay.textContent = formatTime(timeLeft);
+        }
+
+        // Zamanlayıcıyı başlatır
+        function startTimer() {
+            if (isRunning) return; // Zaten çalışıyorsa tekrar başlatma
+            
+            isRunning = true;
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateDisplay();
+
+                // Süre bittiğinde
+                if (timeLeft === 0) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    alert('🎉 Pomodoro tamamlandı! Mola zamanı.');
+                    resetTimer();
+                }
+            }, 1000); // Her 1 saniyede bir çalışır
+        }
+
+        // Zamanlayıcıyı duraklatır
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+        }
+
+        // Zamanlayıcıyı sıfırlar
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            timeLeft = 25 * 60; // 25 dakikaya geri döndür
+            updateDisplay();
+        }
+
+        // ===== GÖREV YÖNETİMİ FONKSİYONLARI =====
+
+        // ===== LOCAL STORAGE FONKSİYONLARI =====
+        // (Tarayıcının sihirli çantası! Görevleri burada saklıyoruz) 🎒
+
+        // Görevleri Local Storage'a kaydet (Çantaya koy)
+        function saveTasks(tasks) {
+            // Görevleri metne çevir ve tarayıcının çantasına koy
+            localStorage.setItem('pomodoroTasks', JSON.stringify(tasks));
+        }
+
+        // Görevleri Local Storage'dan oku (Çantadan al)
+        function loadTasks() {
+            // Çantadan görevleri al
+            const savedTasks = localStorage.getItem('pomodoroTasks');
+            
+            // Eğer çantada görev varsa
+            if (savedTasks) {
+                // Metni tekrar listeye çevir
+                const tasks = JSON.parse(savedTasks);
+                
+                // Her görevi ekrana ekle
+                tasks.forEach(task => {
+                    createTaskElement(task.text, task.completed);
+                });
+            }
+        }
+
+        // Tüm görevleri listeden oku ve array'e çevir
+        function getAllTasks() {
+            const tasks = [];
+            const taskItems = tasksList.querySelectorAll('.task-item');
+            
+            taskItems.forEach(item => {
+                const text = item.querySelector('.task-text').textContent;
+                const completed = item.classList.contains('completed');
+                tasks.push({ text, completed });
+            });
+            
+            return tasks;
+        }
+
+        // Görev listesini günceller (boş ise mesaj gösterir)
+        function updateTasksList() {
+            const tasks = tasksList.querySelectorAll('.task-item');
+            const emptyMessage = tasksList.querySelector('.empty-message');
+            
+            if (tasks.length === 0 && !emptyMessage) {
+                tasksList.innerHTML = '<li class="empty-message">Henüz görev eklenmedi</li>';
+            } else if (tasks.length > 0 && emptyMessage) {
+                emptyMessage.remove();
+            }
+        }
+
+        // Görev HTML elemanı oluşturur (Tekrar kullanılabilir fonksiyon)
+        function createTaskElement(taskText, isCompleted = false) {
+            // Boş mesajı kaldır
+            const emptyMessage = tasksList.querySelector('.empty-message');
+            if (emptyMessage) {
+                emptyMessage.remove();
+            }
+
+            // Yeni görev öğesi oluştur
+            const taskItem = document.createElement('li');
+            taskItem.className = 'task-item';
+            if (isCompleted) {
+                taskItem.classList.add('completed');
+            }
+
+            // Checkbox oluştur (tamamlandı işareti için)
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'task-checkbox';
+            checkbox.checked = isCompleted;
+            checkbox.addEventListener('change', function() {
+                taskItem.classList.toggle('completed');
+                // Checkbox değiştiğinde Local Storage'ı güncelle 💾
+                saveTasks(getAllTasks());
+            });
+
+            // Görev metni
+            const taskTextSpan = document.createElement('span');
+            taskTextSpan.className = 'task-text';
+            taskTextSpan.textContent = taskText;
+
+            // Silme butonu
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'btn-delete';
+            deleteBtn.textContent = 'Sil';
+            deleteBtn.addEventListener('click', function() {
+                taskItem.remove();
+                updateTasksList();
+                // Görev silindiğinde Local Storage'ı güncelle 💾
+                saveTasks(getAllTasks());
+            });
+
+            // Elemanları birleştir
+            taskItem.appendChild(checkbox);
+            taskItem.appendChild(taskTextSpan);
+            taskItem.appendChild(deleteBtn);
+
+            // Listeye ekle
+            tasksList.appendChild(taskItem);
+        }
+
+        // Yeni görev ekler
+        function addTask() {
+            const taskText = taskInput.value.trim();
+            
+            // Boş görev eklenmesini engelle
+            if (taskText === '') {
+                return;
+            }
+
+            // Görev elemanını oluştur
+            createTaskElement(taskText, false);
+
+            // Input'u temizle
+            taskInput.value = '';
+            taskInput.focus();
+
+            // Yeni görev eklendiğinde Local Storage'a kaydet 💾
+            saveTasks(getAllTasks());
+        }
+
+        // ===== EVENT LİSTENER'LAR (OLAY DİNLEYİCİLERİ) =====
+
+        // Başlat butonuna tıklandığında
+        startBtn.addEventListener('click', startTimer);
+
+        // Durdur butonuna tıklandığında
+        pauseBtn.addEventListener('click', pauseTimer);
+
+        // Sıfırla butonuna tıklandığında
+        resetBtn.addEventListener('click', resetTimer);
+
+        // Ekle butonuna tıklandığında
+        addTaskBtn.addEventListener('click', addTask);
+
+        // Input alanında Enter tuşuna basıldığında
+        taskInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        // ===== SAYFA YÜKLENDİĞİNDE =====
+        updateDisplay(); // İlk göstergeyi ayarla
+        loadTasks();     // Kayıtlı görevleri çantadan yükle 📖💾
+    </script>
+</body>
+</html>

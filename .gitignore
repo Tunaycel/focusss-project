@@ -1,0 +1,17 @@
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# Editor dosyaları
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Log dosyaları
+*.log
+
+# Temporary files
+*.tmp
+
