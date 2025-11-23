@@ -34,14 +34,20 @@ Herhangi bir kurulum gerektirmez! Sadece `index.html` dosyasını tarayıcınız
 
 ```bash
 # Projeyi klonlayın
-git clone https://github.com/KULLANICI_ADINIZ/pomodoro-app.git
+git clone https://github.com/Tunaycel/focusss-project.git
 
 # Klasöre girin
-cd pomodoro-app
+cd focusss-project
 
 # Tarayıcıda açın
 # index.html dosyasına çift tıklayın
 ```
+
+## 🌐 Canlı Demo
+
+**[Demo'yu Görüntüle](https://tunaycel.github.io/focusss-project/)** 🚀
+
+> Not: GitHub Pages'i aktifleştirdikten sonra birkaç dakika içinde yayına alınacaktır.
 
 ## 🎨 Ekran Görüntüsü
 
@@ -55,10 +61,10 @@ Uygulamayı açtığınızda şunları göreceksiniz:
 
 Bu projeyi GitHub Pages ile yayınlayabilirsiniz:
 
-1. GitHub'da yeni bir repository oluşturun
-2. Dosyaları yükleyin
-3. Settings > Pages > Source: main branch seçin
-4. Siteniz `https://KULLANICI_ADINIZ.github.io/pomodoro-app/` adresinde yayınlanacak!
+1. GitHub'da repository'nize gidin: https://github.com/Tunaycel/focusss-project
+2. Settings > Pages > Source: main branch seçin
+3. Save'e tıklayın
+4. Siteniz `https://tunaycel.github.io/focusss-project/` adresinde yayınlanacak!
 
 ## 📝 Kod Açıklamaları
 
@@ -90,7 +96,7 @@ Bu proje MIT lisansı altındadır. Dilediğiniz gibi kullanabilirsiniz!
 
 ## 👨‍💻 Geliştirici
 
-Tunay - [GitHub](https://github.com/KULLANICI_ADINIZ)
+Hüseyin Tunay Çelik - [GitHub](https://github.com/Tunaycel)
 
 ---
 
